@@ -1,0 +1,43 @@
+# Render.com blueprint: deploys the NexusHR backend + PostgreSQL.
+# The React frontend is deployed separately (Vercel/Netlify) with
+# VITE_API_URL pointing at this service's public URL.
+services:
+  - type: web
+    name: nexushr-backend
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: render
+      - key: DB_HOST
+        fromDatabase:
+          name: nexushr-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: nexushr-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: nexushr-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: nexushr-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: nexushr-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SEED_ENABLED
+        value: "true"
+      - key: CORS_ORIGINS
+        value: https://nexushr.vercel.app # update after deploying the frontend
+
+databases:
+  - name: nexushr-db
+    plan: free
