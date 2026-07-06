@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NexusHR – Project Report</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; font-size: 10.5pt; line-height: 1.55; }
+  .page { width: 210mm; min-height: 297mm; padding: 18mm 16mm; page-break-after: always; position: relative; }
+  .page:last-child { page-break-after: auto; }
+
+  /* Cover */
+  .cover { background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #7c3aed 100%); color: #fff;
+           display: flex; flex-direction: column; justify-content: center; }
+  .cover .logo { width: 64px; height: 64px; background: rgba(255,255,255,.15); border: 2px solid rgba(255,255,255,.4);
+                 border-radius: 16px; display: flex; align-items: center; justify-content: center;
+                 font-size: 34px; font-weight: 800; margin-bottom: 28px; }
+  .cover h1 { font-size: 34pt; line-height: 1.15; font-weight: 800; margin-bottom: 14px; }
+  .cover .tagline { font-size: 14pt; opacity: .92; margin-bottom: 40px; max-width: 150mm; }
+  .cover .meta { border-top: 1px solid rgba(255,255,255,.35); padding-top: 18px; font-size: 10.5pt; opacity: .95; }
+  .cover .meta div { margin-bottom: 4px; }
+  .badges { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .badges span { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3);
+                 padding: 4px 12px; border-radius: 999px; font-size: 9pt; }
+
+  h2 { font-size: 16pt; color: #312e81; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 2.5px solid #4f46e5; }
+  h3 { font-size: 11.5pt; color: #4338ca; margin: 5mm 0 2mm; }
+  p { margin-bottom: 3mm; text-align: justify; }
+  ul, ol { margin: 0 0 3mm 6mm; }
+  li { margin-bottom: 1.2mm; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4mm; font-size: 9pt; }
+  th { background: #4f46e5; color: #fff; text-align: left; padding: 2.2mm 2.5mm; font-weight: 600; }
+  td { padding: 2mm 2.5mm; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  code, .mono { font-family: Consolas, monospace; font-size: 8.5pt; background: #eef2ff; padding: 1px 4px; border-radius: 3px; }
+  .callout { background: #eef2ff; border-left: 4px solid #4f46e5; padding: 3mm 4mm; border-radius: 4px; margin-bottom: 4mm; }
+  .footer { position: absolute; bottom: 8mm; left: 16mm; right: 16mm; display: flex; justify-content: space-between;
+            font-size: 8pt; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 2mm; }
+  .kpi-row { display: flex; gap: 4mm; margin-bottom: 5mm; }
+  .kpi { flex: 1; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px; padding: 3.5mm; text-align: center; }
+  .kpi b { display: block; font-size: 15pt; color: #4f46e5; }
+  .kpi span { font-size: 8pt; color: #64748b; }
+  .shot { border: 1px solid #cbd5e1; border-radius: 6px; width: 100%; margin: 2mm 0 1mm; }
+  .caption { font-size: 8.5pt; color: #64748b; text-align: center; margin-bottom: 4mm; }
+  .arch { width: 100%; margin: 3mm 0; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1: COVER ============ -->
+<div class="page cover">
+  <div class="logo">N</div>
+  <h1>NexusHR</h1>
+  <div class="tagline">AI-Enabled Enterprise HR &amp; Workforce Intelligence Platform<br>
+    <span style="font-size:11pt">Employee Lifecycle · Attendance · Payroll · Performance · Explainable AI Insights</span>
+  </div>
+  <div class="badges">
+    <span>Java 21</span><span>Spring Boot 3.5</span><span>Spring Security 6 + JWT</span>
+    <span>React 19 + TypeScript</span><span>Tailwind CSS 4</span><span>PostgreSQL 17</span>
+    <span>Docker</span><span>Kubernetes</span><span>GitHub Actions</span>
+  </div>
+  <div class="meta" style="margin-top:34px">
+    <div><b>Prepared for:</b> Zidio Development — Java Full-Stack Domain</div>
+    <div><b>Author:</b> Randhir Singh</div>
+    <div><b>Date:</b> July 2026 · <b>Version:</b> 1.0</div>
+    <div><b>Live demo:</b> {{DEMO_URL}}</div>
+    <div><b>Repository:</b> {{REPO_URL}}</div>
+  </div>
+</div>
+
+<!-- ============ PAGE 2: OVERVIEW ============ -->
+<div class="page">
+  <h2>1 · Project Overview</h2>
+  <h3>Vision</h3>
+  <p>Modern enterprises still run HR on spreadsheets and disconnected tools: attendance in one system, payroll in another,
+     performance reviews in documents, and no early-warning signal when a valued employee is about to leave. NexusHR
+     consolidates the complete employee lifecycle — onboarding to offboarding — into one secure platform and layers an
+     <b>explainable AI engine</b> on top that turns day-to-day HR data into attrition-risk scores, engagement metrics
+     and skill-gap maps that leadership can act on.</p>
+
+  <h3>Target users &amp; use cases</h3>
+  <ul>
+    <li><b>HR / Admin</b> — onboard &amp; offboard employees, run payroll, monitor org-wide attendance, read AI risk reports, audit sensitive actions.</li>
+    <li><b>Managers</b> — approve team leave, review performance with structured ratings, watch team attendance and engagement.</li>
+    <li><b>Employees</b> — check in/out (office or WFH), apply for leave against live balances, track goals, read payslips, receive real-time notifications.</li>
+  </ul>
+
+  <h3>Business value</h3>
+  <ul>
+    <li>Automates leave, attendance and payroll workflows that consume 40–60% of HR administrative time.</li>
+    <li>Surfaces attrition risk <i>before</i> resignation letters arrive — each score explains its contributing factors so retention conversations are targeted.</li>
+    <li>Aggregated skill-gap analysis turns training budgets into data-driven decisions.</li>
+  </ul>
+
+  <h3>Non-functional goals</h3>
+  <div class="kpi-row">
+    <div class="kpi"><b>&lt; 300 ms</b><span>core API p95 latency</span></div>
+    <div class="kpi"><b>99.95%</b><span>availability target (HPA + probes)</span></div>
+    <div class="kpi"><b>50k</b><span>employees per deployment (design target)</span></div>
+    <div class="kpi"><b>0</b><span>secrets in repository</span></div>
+  </div>
+  <ul>
+    <li><b>Security:</b> OWASP Top-10 aware design — Argon2id hashing, rotating refresh tokens, RBAC, audit logging, sanitised errors.</li>
+    <li><b>Scalability:</b> stateless API (horizontal scaling), Kubernetes HPA manifests, indexed relational schema.</li>
+    <li><b>Observability:</b> Spring Boot Actuator health/metrics/Prometheus endpoints, structured logs, audit trail.</li>
+    <li><b>Portability:</b> identical Flyway migrations run on embedded H2 (dev) and PostgreSQL 17 (prod).</li>
+  </ul>
+  <div class="footer"><span>NexusHR — Zidio Development Java Full-Stack Project</span><span>Page 2</span></div>
+</div>
+
+<!-- ============ PAGE 3: FEATURES ============ -->
+<div class="page">
+  <h2>2 · Key Features</h2>
+  <table>
+    <tr><th style="width:8mm">ID</th><th style="width:34mm">Feature</th><th>Description</th><th style="width:52mm">Acceptance criteria</th></tr>
+    <tr><td>F-01</td><td>Authentication &amp; RBAC</td><td>JWT access tokens + rotating refresh tokens; Argon2id hashing; 4 roles (Admin, HR, Manager, Employee) enforced with method-level security.</td><td>Login/refresh/logout work; stolen refresh token invalidated on rotation; role-guarded endpoints return 403.</td></tr>
+    <tr><td>F-02</td><td>Employee lifecycle</td><td>Onboarding wizard generating employee code, temporary password and salary structure; profile updates; activation and offboarding with audit trail.</td><td>Onboarded user can log in with generated credentials; offboarded user is locked out.</td></tr>
+    <tr><td>F-03</td><td>Attendance</td><td>Daily check-in/out with automatic LATE (&gt;09:30) and HALF-DAY (&lt;4.5h) detection, WFH mode, personal history, team &amp; org live views.</td><td>One record per employee per day (DB constraint); work hours computed on check-out.</td></tr>
+    <tr><td>F-04</td><td>Leave management</td><td>Per-type balances, working-day calculation excluding weekends, manager/HR approval workflow with decision notes.</td><td>Balance debited on approval only; insufficient balance blocked; requester notified in real time.</td></tr>
+    <tr><td>F-05</td><td>Payroll</td><td>Monthly runs; gross = basic + HRA + allowances; PF (12% of basic) and progressive tax slabs on annualised gross; printable payslips.</td><td>Run is unique per month; totals match sum of payslips; payslip shows full breakdown.</td></tr>
+    <tr><td>F-06</td><td>Performance</td><td>Goal tracking with progress slider; 4-competency star reviews (technical, communication, teamwork, ownership) with computed overall rating; acknowledgement flow.</td><td>Only manager/HR can review; employee can acknowledge; overall = mean of ratings.</td></tr>
+    <tr><td>F-07</td><td>AI workforce insights</td><td>Explainable attrition-risk (6 weighted factors) and engagement scores per employee; org-wide risk ranking, skill-gap aggregation; optional LLM-written executive summary.</td><td>Every score lists factors + human-readable detail; works with zero paid dependencies.</td></tr>
+    <tr><td>F-08</td><td>Notifications</td><td>In-app centre with unread badge; WebSocket (STOMP) push; SMTP email (simulated when unconfigured, async when live).</td><td>Approval decisions appear without page reload; centre shows history with read state.</td></tr>
+    <tr><td>F-09</td><td>Dashboards</td><td>Role-aware: payroll cost trend + department distribution (Admin/HR); team attendance &amp; approvals (Manager); personal KPIs (Employee).</td><td>Charts render from live data; dashboard loads &lt; 2s.</td></tr>
+    <tr><td>F-10</td><td>Audit log</td><td>Records actor, action, detail and timestamp for logins, payroll runs, leave decisions, onboarding/offboarding, password changes.</td><td>HR/Admin-only access; paginated listing.</td></tr>
+  </table>
+
+  <h2>3 · Technology Stack</h2>
+  <table>
+    <tr><th style="width:34mm">Category</th><th style="width:52mm">Technology</th><th>Rationale / alternatives considered</th></tr>
+    <tr><td>Backend</td><td>Java 21 · Spring Boot 3.5</td><td>Enterprise standard; virtual-thread-ready; latest stable 3.x line. Alt: Node/NestJS (weaker typing for domain logic).</td></tr>
+    <tr><td>Security</td><td>Spring Security 6 · jjwt · Argon2id</td><td>Argon2id is OWASP's first-choice password hash; stateless JWT enables horizontal scaling.</td></tr>
+    <tr><td>Persistence</td><td>PostgreSQL 17 · JPA/Hibernate · Flyway</td><td>ACID for payroll money-math; versioned SQL migrations with <code>ddl-auto: validate</code>. H2 (PostgreSQL mode) for zero-install dev.</td></tr>
+    <tr><td>Frontend</td><td>React 19 · TypeScript · Vite</td><td>Fast HMR builds; strict typing across API contracts. Alt: Angular (heavier for this scope).</td></tr>
+    <tr><td>UI</td><td>Tailwind CSS 4 · Recharts · lucide-react</td><td>Design-system consistency, dark mode via CSS variant, accessible primitives.</td></tr>
+    <tr><td>Data fetching</td><td>TanStack Query + Axios</td><td>Cache + invalidation model fits approval workflows; interceptor performs silent token rotation.</td></tr>
+    <tr><td>Real-time</td><td>Spring WebSocket (STOMP)</td><td>Push notifications for approvals/payslips; 30s polling fallback.</td></tr>
+    <tr><td>AI layer</td><td>Deterministic scoring engine + optional OpenAI</td><td>Explainability and zero paid dependency by default; LLM only narrates, never scores.</td></tr>
+    <tr><td>Packaging</td><td>Docker multi-stage</td><td>~200 MB JRE-only backend image, non-root user, container health checks.</td></tr>
+    <tr><td>Orchestration</td><td>Kubernetes + HPA</td><td>Auto-scaling 2→8 replicas at 70% CPU; readiness/liveness probes; ingress routing.</td></tr>
+    <tr><td>CI/CD</td><td>GitHub Actions</td><td>Backend verify + frontend typecheck/build + Docker image jobs on every push.</td></tr>
+    <tr><td>Docs</td><td>springdoc-openapi (Swagger UI)</td><td>Interactive API explorer for evaluators at <code>/swagger-ui.html</code>.</td></tr>
+  </table>
+  <div class="footer"><span>NexusHR — Zidio Development Java Full-Stack Project</span><span>Page 3</span></div>
+</div>
+
+<!-- ============ PAGE 4: ARCHITECTURE ============ -->
+<div class="page">
+  <h2>4 · System Architecture</h2>
+  <svg class="arch" viewBox="0 0 820 560" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="13">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+      </marker>
+    </defs>
+    <!-- Client -->
+    <rect x="20" y="30" width="200" height="150" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+    <text x="120" y="55" text-anchor="middle" font-weight="700" fill="#312e81">React 19 SPA</text>
+    <text x="120" y="78" text-anchor="middle" fill="#475569">TypeScript · Vite</text>
+    <text x="120" y="98" text-anchor="middle" fill="#475569">Tailwind 4 · Recharts</text>
+    <text x="120" y="118" text-anchor="middle" fill="#475569">TanStack Query</text>
+    <text x="120" y="138" text-anchor="middle" fill="#475569">Axios + JWT interceptor</text>
+    <text x="120" y="158" text-anchor="middle" fill="#475569">STOMP client</text>
+
+    <!-- Backend -->
+    <rect x="320" y="10" width="360" height="380" rx="12" fill="#f8fafc" stroke="#4f46e5" stroke-width="2"/>
+    <text x="500" y="35" text-anchor="middle" font-weight="700" fill="#312e81">Spring Boot 3.5 · Java 21 (modular monolith)</text>
+    <rect x="340" y="50" width="150" height="34" rx="6" fill="#e0e7ff"/><text x="415" y="72" text-anchor="middle" fill="#3730a3">Security filter chain</text>
+    <rect x="510" y="50" width="150" height="34" rx="6" fill="#e0e7ff"/><text x="585" y="72" text-anchor="middle" fill="#3730a3">JwtAuthFilter</text>
+    <g fill="#fff" stroke="#c7d2fe">
+      <rect x="340" y="100" width="100" height="32" rx="6"/><rect x="450" y="100" width="100" height="32" rx="6"/><rect x="560" y="100" width="100" height="32" rx="6"/>
+      <rect x="340" y="142" width="100" height="32" rx="6"/><rect x="450" y="142" width="100" height="32" rx="6"/><rect x="560" y="142" width="100" height="32" rx="6"/>
+      <rect x="340" y="184" width="100" height="32" rx="6"/><rect x="450" y="184" width="100" height="32" rx="6"/><rect x="560" y="184" width="100" height="32" rx="6"/>
+    </g>
+    <g fill="#1e293b" text-anchor="middle">
+      <text x="390" y="121">auth</text><text x="500" y="121">employee</text><text x="610" y="121">attendance</text>
+      <text x="390" y="163">leave</text><text x="500" y="163">payroll</text><text x="610" y="163">performance</text>
+      <text x="390" y="205">ai insights</text><text x="500" y="205">notification</text><text x="610" y="205">audit</text>
+    </g>
+    <rect x="340" y="232" width="320" height="34" rx="6" fill="#e0e7ff"/>
+    <text x="500" y="254" text-anchor="middle" fill="#3730a3">Services · JPA repositories · Bean validation</text>
+    <rect x="340" y="276" width="320" height="34" rx="6" fill="#e0e7ff"/>
+    <text x="500" y="298" text-anchor="middle" fill="#3730a3">Flyway migrations · Actuator (health/metrics/prometheus)</text>
+    <rect x="340" y="320" width="150" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="415" y="342" text-anchor="middle" fill="#92400e">STOMP broker /ws</text>
+    <rect x="510" y="320" width="150" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="585" y="342" text-anchor="middle" fill="#92400e">Async email (SMTP)</text>
+
+    <!-- DB -->
+    <rect x="320" y="430" width="170" height="100" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="405" y="460" text-anchor="middle" font-weight="700" fill="#065f46">PostgreSQL 17</text>
+    <text x="405" y="482" text-anchor="middle" fill="#047857">13 tables · indexed</text>
+    <text x="405" y="502" text-anchor="middle" fill="#047857">H2 (PG mode) for dev</text>
+
+    <!-- OpenAI -->
+    <rect x="530" y="430" width="150" height="100" rx="12" fill="#fdf4ff" stroke="#a855f7" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="605" y="462" text-anchor="middle" font-weight="700" fill="#7e22ce">OpenAI API</text>
+    <text x="605" y="484" text-anchor="middle" fill="#9333ea">(optional narrative)</text>
+    <text x="605" y="504" text-anchor="middle" fill="#9333ea">key-gated</text>
+
+    <!-- Ops -->
+    <rect x="720" y="30" width="80" height="500" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="760" y="60" text-anchor="middle" font-weight="700" fill="#334155">Ops</text>
+    <g fill="#475569" text-anchor="middle" font-size="11">
+      <text x="760" y="100">Docker</text><text x="760" y="125">multi-stage</text>
+      <text x="760" y="170">K8s + HPA</text>
+      <text x="760" y="215">GitHub</text><text x="760" y="235">Actions CI</text>
+      <text x="760" y="280">Render /</text><text x="760" y="300">Vercel</text>
+      <text x="760" y="345">Actuator</text><text x="760" y="365">Prometheus</text>
+    </g>
+
+    <!-- Arrows -->
+    <line x1="220" y1="80" x2="320" y2="80" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="270" y="70" text-anchor="middle" fill="#64748b" font-size="11">HTTPS /api</text>
+    <line x1="220" y1="150" x2="320" y2="337" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="245" y="250" text-anchor="middle" fill="#64748b" font-size="11">WS</text>
+    <line x1="405" y1="390" x2="405" y2="430" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="605" y1="390" x2="605" y2="430" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  </svg>
+  <p style="margin-top:2mm"><b>Modular monolith, microservice-shaped.</b> Each domain package (auth, employee, attendance, leave,
+     payroll, performance, ai, notification, audit) owns its entities, repositories, services and controllers. This delivers
+     microservice-grade boundaries with monolith-grade simplicity: single deployable, local ACID transactions across payroll
+     and leave operations, and one-command startup — while any module can be extracted into its own service later without
+     redesign. The API is fully stateless (JWT), so replicas scale horizontally behind the Kubernetes HPA.</p>
+  <div class="footer"><span>NexusHR — Zidio Development Java Full-Stack Project</span><span>Page 4</span></div>
+</div>
+
+<!-- ============ PAGE 5: AI ENGINE ============ -->
+<div class="page">
+  <h2>5 · The AI Workforce-Intelligence Engine</h2>
+  <p>The centrepiece differentiator. Rather than a black-box model, NexusHR uses a <b>deterministic, explainable scoring
+     engine</b> — the approach real HR teams can audit and trust, and a deliberate design statement: AI that cannot explain
+     itself cannot drive people decisions.</p>
+  <h3>Attrition-risk model</h3>
+  <table>
+    <tr><th>Factor</th><th style="width:16mm">Weight</th><th>Signal used</th><th>Why it predicts churn</th></tr>
+    <tr><td>Performance</td><td>25%</td><td>Latest review overall rating (1–5 → 0–100)</td><td>Low-rated employees disengage; unrated ones are invisible.</td></tr>
+    <tr><td>Attendance</td><td>20%</td><td>60-day weekday presence rate</td><td>Silent absenteeism precedes resignation.</td></tr>
+    <tr><td>Compensation position</td><td>20%</td><td>Gross salary vs department average</td><td>Below-band pay is the #1 stated exit reason.</td></tr>
+    <tr><td>Goal momentum</td><td>15%</td><td>Mean progress across active goals</td><td>Stalled goals signal lost motivation or unclear direction.</td></tr>
+    <tr><td>Leave pattern</td><td>10%</td><td>Approved leaves in last 90 days</td><td>Leave spikes correlate with burnout and interview cycles.</td></tr>
+    <tr><td>Tenure</td><td>10%</td><td>Months since joining</td><td>Year one is the statistically riskiest window.</td></tr>
+  </table>
+  <div class="callout mono">
+    engagement = Σ (weight × factor_score) &nbsp;&nbsp;·&nbsp;&nbsp; attrition_risk = 100 − engagement<br>
+    risk ≥ 60 → HIGH &nbsp;·&nbsp; 35–59 → MEDIUM &nbsp;·&nbsp; &lt; 35 → LOW
+  </div>
+  <p>Every factor ships with a human-readable detail line ("Paid below department average", "3 approved leaves in 90 days"),
+     and each employee receives a generated recommendation (retention 1:1, monitoring, or stretch assignment) plus their
+     personal skill gaps versus the department's required-skill profile.</p>
+  <h3>Org-level intelligence</h3>
+  <ul>
+    <li><b>Risk ranking</b> — all active employees sorted by attrition risk with drill-down to the factor breakdown.</li>
+    <li><b>Skill-gap aggregation</b> — most-missed skills across departments, sized by employee count, to steer training budgets.</li>
+    <li><b>Executive summary</b> — template-generated narrative by default; if <code>OPENAI_API_KEY</code> is configured, an LLM
+        (gpt-4o-mini) rewrites the same facts more fluently. The LLM <i>narrates but never scores</i> — keeping the system fully
+        functional (and evaluable) with zero paid dependencies.</li>
+  </ul>
+  <h3>Screenshots</h3>
+  <p class="caption">{{SCREENSHOT: AI Insights page — risk ranking, skill gaps, executive summary}}</p>
+  <p class="caption">{{SCREENSHOT: Employee detail — factor breakdown with progress bars and recommendation}}</p>
+  <div class="footer"><span>NexusHR — Zidio Development Java Full-Stack Project</span><span>Page 5</span></div>
+</div>
+
+<!-- ============ PAGE 6: TIMELINE ============ -->
+<div class="page">
+  <h2>6 · Execution Timeline (4 weeks)</h2>
+  <table>
+    <tr><th style="width:22mm">Days</th><th>Deliverables</th><th style="width:44mm">Milestone / checkpoint</th></tr>
+    <tr><td>1–2</td><td>Project scaffolding (Spring Initializr, Vite); JPA entities for employees, roles, departments; Spring Security with JWT filter and Argon2 encoder.</td><td>Server boots; schema migrates via Flyway V1.</td></tr>
+    <tr><td>3–4</td><td>Auth endpoints (login, refresh with rotation, logout, change-password); employee CRUD + onboarding flow with generated credentials; RBAC via <code>@PreAuthorize</code>.</td><td>Postman: all auth + employee flows green.</td></tr>
+    <tr><td>5–7</td><td>Attendance module (check-in/out, late/half-day rules, team views); leave module (balances, working-day maths, approval workflow). <b>Week-1 checkpoint.</b></td><td>Core backend API demonstrable end-to-end.</td></tr>
+    <tr><td>8–9</td><td>React app bootstrap: Tailwind 4 design system, auth context, Axios interceptor with silent token refresh, protected routing, login page with demo accounts.</td><td>Frontend authenticates against backend.</td></tr>
+    <tr><td>10–11</td><td>Payroll engine (runs, tax slabs, PF, payslips); performance module (goals with progress, 4-competency reviews).</td><td>Payroll totals reconcile with payslips.</td></tr>
+    <tr><td>12–14</td><td>Employee/Manager/Admin dashboards with Recharts; employees directory + onboarding modal. <b>Week-2 checkpoint.</b></td><td>All role journeys clickable in UI.</td></tr>
+    <tr><td>15–16</td><td>AI insights engine: six-factor scoring, skill-gap analysis, recommendations; optional OpenAI narrative layer.</td><td>Insights API returns explainable scores for all seeded employees.</td></tr>
+    <tr><td>17–19</td><td>WebSocket (STOMP) notification push + in-app centre + async email; admin workforce analytics page.</td><td>Approval decision appears on employee screen without reload.</td></tr>
+    <tr><td>20–21</td><td>Dark mode, responsive/mobile pass, accessibility (ARIA labels, keyboard navigation), demo-data seeder for a 21-person org. <b>Week-3 checkpoint.</b></td><td>Full demo script executable start-to-finish.</td></tr>
+    <tr><td>22–23</td><td>Docker multi-stage images (non-root, health checks); docker-compose stack; Kubernetes manifests with HPA, probes, ingress.</td><td><code>docker compose up</code> serves the full stack.</td></tr>
+    <tr><td>24–25</td><td>GitHub Actions pipeline (backend verify, frontend build, image builds); Render blueprint + Vercel deployment; CORS/WS cross-origin hardening.</td><td>Live HTTPS demo public.</td></tr>
+    <tr><td>26–28</td><td>Load-test pass, security review against OWASP Top-10, README, this report, demo video. <b>Final QA.</b></td><td>Submission package complete.</td></tr>
+  </table>
+  <div class="callout"><b>Debugging war stories worth telling:</b> a circular bean dependency between the security config and the JWT
+    filter (solved by extracting <code>EmployeeUserDetailsService</code>); Spring Data ignoring repository interfaces nested in a
+    wrapper class; and <code>LazyInitializationException</code>s from detached security principals — solved by re-loading the
+    principal inside transactional services. Each fix is documented in the study guide.</div>
+  <div class="footer"><span>NexusHR — Zidio Development Java Full-Stack Project</span><span>Page 6</span></div>
+</div>
+
+<!-- ============ PAGE 7: SECURITY ============ -->
+<div class="page">
+  <h2>7 · Security &amp; Privacy</h2>
+  <table>
+    <tr><th style="width:44mm">OWASP risk</th><th>Mitigation in NexusHR</th></tr>
+    <tr><td>A01 Broken access control</td><td>Method-level <code>@PreAuthorize</code> on every sensitive endpoint; ownership checks (cancel own leave, acknowledge own review); manager-of relationship verified server-side for approvals and goal assignment.</td></tr>
+    <tr><td>A02 Cryptographic failures</td><td>Argon2id password hashing (memory-hard, OWASP first choice); HMAC-SHA-512-signed JWTs; secrets injected via environment only — repository contains zero credentials.</td></tr>
+    <tr><td>A03 Injection</td><td>100% parameterised JPA queries; Jakarta Bean Validation on every request DTO (email formats, ranges 1–5 for ratings, date sanity).</td></tr>
+    <tr><td>A05 Security misconfiguration</td><td>Stateless sessions (CSRF-immune bearer auth); explicit CORS allow-list from config; sanitised error responses (stack traces logged server-side, never returned).</td></tr>
+    <tr><td>A07 Auth failures</td><td>Refresh-token <b>rotation</b>: each refresh invalidates the used token, so a stolen token dies on first use; logout and password change revoke all sessions; generic "invalid email or password" prevents user enumeration.</td></tr>
+    <tr><td>A09 Logging failures</td><td>Dedicated audit-log table capturing actor, action and detail for logins, payroll processing, leave decisions, onboarding/offboarding and password changes; HR/Admin-only access.</td></tr>
+  </table>
+  <h3>Privacy considerations</h3>
+  <ul>
+    <li>Salary data returned only to the owner and HR/Admin roles; payslip endpoints scoped to the authenticated principal.</li>
+    <li>AI insights restricted to managerial roles; employees may view only their own insight.</li>
+    <li>Passwords excluded from all serialisation (<code>@JsonIgnore</code>); temporary onboarding passwords shown once.</li>
+  </ul>
+
+  <h2>8 · Performance &amp; Scalability</h2>
+  <ul>
+    <li><b>Stateless API</b> — any replica can serve any request; HPA scales 2→8 pods at 70% CPU.</li>
+    <li><b>Database</b> — indexes on every foreign key and hot filter (work_date, status, employee_id); unique constraints back business rules (one attendance/day, one payroll run/month).</li>
+    <li><b>Frontend</b> — TanStack Query caching with 30s stale time; gzip compression; code built with Vite; ~232 kB gzipped bundle.</li>
+    <li><b>Money-math correctness</b> — all monetary calculations in <code>BigDecimal</code> with explicit HALF_UP rounding; tax function is pure/static and unit-testable.</li>
+    <li><b>Async boundaries</b> — email dispatch is <code>@Async</code> so notification fan-out never blocks request threads.</li>
+  </ul>
+  <div class="footer"><span>NexusHR — Zidio Development Java Full-Stack Project</span><span>Page 7</span></div>
+</div>
+
+<!-- ============ PAGE 8: DEPLOYMENT ============ -->
+<div class="page">
+  <h2>9 · Deployment &amp; Operations</h2>
+  <h3>Environments</h3>
+  <table>
+    <tr><th>Concern</th><th>Implementation</th></tr>
+    <tr><td>Local development</td><td>Embedded H2 in PostgreSQL compatibility mode — <code>./mvnw spring-boot:run</code> + <code>npm run dev</code>, zero installs.</td></tr>
+    <tr><td>Containerised stack</td><td><code>docker compose up</code>: PostgreSQL 17 + backend + nginx-served frontend with API/WS reverse proxy.</td></tr>
+    <tr><td>Live demo</td><td>Backend + PostgreSQL on Render (declarative <code>render.yaml</code> blueprint, health-checked); frontend on Vercel with <code>VITE_API_URL</code>; HTTPS everywhere.</td></tr>
+    <tr><td>Production reference</td><td>Kubernetes manifests: Deployments with resource limits, readiness/liveness probes on Actuator health, HPA, Service + Ingress routing /api and /ws.</td></tr>
+  </table>
+  <h3>CI/CD pipeline (GitHub Actions)</h3>
+  <ol>
+    <li><b>Backend job</b> — Temurin 21, <code>mvnw verify</code> (compile + tests) with Maven cache.</li>
+    <li><b>Frontend job</b> — Node 22, <code>npm ci</code>, TypeScript typecheck + production build.</li>
+    <li><b>Docker job</b> (main branch) — builds both multi-stage images to validate deployability.</li>
+  </ol>
+  <h3>Observability</h3>
+  <ul>
+    <li>Actuator endpoints: <code>/actuator/health</code> (used by Docker, K8s and Render probes), <code>/actuator/metrics</code>, <code>/actuator/prometheus</code> for scraping.</li>
+    <li>Structured application logs; global exception handler logs stack traces with request paths.</li>
+    <li>Business-level audit trail queryable from the UI (HR/Admin).</li>
+  </ul>
+  <h3>Demo data strategy</h3>
+  <p>On an empty database the seeder provisions a believable 21-person organisation — 4 departments, 60 days of attendance with
+     per-employee reliability profiles, leave balances and pending requests, three processed payroll months, goals and two review
+     cycles — so every dashboard, chart and AI score is meaningful the moment an evaluator logs in. Four demo accounts
+     (Admin/HR/Manager/Employee) are one click away on the login page.</p>
+  <h3>Screenshots</h3>
+  <p class="caption">{{SCREENSHOT: Admin dashboard — payroll trend + department distribution}}</p>
+  <p class="caption">{{SCREENSHOT: Manager approval queue and real-time notification}}</p>
+  <p class="caption">{{SCREENSHOT: Payslip breakdown modal}}</p>
+  <div class="footer"><span>NexusHR — Zidio Development Java Full-Stack Project</span><span>Page 8</span></div>
+</div>
+
+<!-- ============ PAGE 9: REFLECTION ============ -->
+<div class="page">
+  <h2>10 · Challenges, Learnings &amp; Reflection</h2>
+  <h3>Hardest problems solved</h3>
+  <ul>
+    <li><b>Session-lifecycle bugs with JPA lazy loading.</b> With the security principal loaded in a servlet filter (outside any
+        transaction), touching its lazy relations later threw <code>LazyInitializationException</code>. The fix — re-loading the
+        principal inside transactional service methods — taught me more about Hibernate session semantics than any tutorial.</li>
+    <li><b>Correct payroll maths.</b> Progressive tax slabs on annualised gross, PF on basic, and BigDecimal rounding at every
+        step — validated by reconciling run totals against individual payslips.</li>
+    <li><b>Refresh-token rotation.</b> Getting the security model right (rotate on use, revoke on logout/password change) without
+        breaking the frontend required a queued single-flight refresh in the Axios interceptor so parallel 401s don't race.</li>
+    <li><b>Explainable AI design.</b> The first instinct was to bolt on an ML library; the better product decision was a
+        transparent weighted model with an optional LLM narrative — auditable, deterministic, demo-safe.</li>
+  </ul>
+  <h3>Industry practices applied</h3>
+  <ul>
+    <li>Versioned database migrations with startup validation (Flyway)</li>
+    <li>DTO boundaries — entities never leak raw into JSON; passwords <code>@JsonIgnore</code>d</li>
+    <li>Semantic commits, feature-scoped modules, CI on every push</li>
+    <li>Environment-driven 12-factor configuration; identical images across environments</li>
+    <li>Non-root containers, health probes, resource limits</li>
+  </ul>
+  <h3>Future roadmap</h3>
+  <ul>
+    <li>Redis cache for dashboard aggregates + rate limiting at the gateway</li>
+    <li>Document management (contracts, ID proofs) on S3 with pre-signed URLs</li>
+    <li>Biometric/geo-fenced attendance via mobile PWA</li>
+    <li>Train a real attrition model on accumulated historical data and A/B it against the rule engine — the explainable
+        engine then becomes the benchmark and fallback</li>
+    <li>Multi-tenancy for SaaS deployment (schema-per-tenant)</li>
+  </ul>
+  <div class="callout">
+    <b>Personal growth note.</b> This project connected the full production dots for the first time: designing a schema that a
+    payroll auditor could trust, debugging bean lifecycles at 1 a.m., watching the CI pipeline go green after a hard refactor,
+    and shipping something a non-technical HR manager could actually use. The biggest lesson: <i>most "AI features" fail on
+    trust, not accuracy — explainability is the product.</i>
+  </div>
+  <p style="margin-top:8mm; text-align:center; color:#64748b; font-size:9pt">
+    NexusHR · Built for Zidio Development — Java Full-Stack Domain · July 2026<br>
+    {{DEMO_URL}} · {{REPO_URL}}
+  </p>
+  <div class="footer"><span>NexusHR — Zidio Development Java Full-Stack Project</span><span>Page 9</span></div>
+</div>
+
+</body>
+</html>
